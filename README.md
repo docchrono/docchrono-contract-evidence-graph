@@ -20,6 +20,11 @@ case.
 > this repository are fictional and were created for this demonstration. They do not describe
 > real people or transactions.
 
+> **Version scope** — This example pins DocChrono 0.1.0, an alpha release.
+> The [reviewed contract walkthrough](https://github.com/docchrono/docchrono/tree/812a11a1af706e93a26dce20275fe2f4ee8f7107/examples/contract-review)
+> uses a [separate development checkout](https://github.com/docchrono/docchrono/pull/9).
+> [Browse the examples](https://github.com/docchrono#examples).
+
 ## What the example discovers
 
 The committed inputs produce this shortest path:
@@ -82,8 +87,10 @@ round-trip verification.
 | [`approval.md`](data/approval.md) | Markdown | Robert Williams approved Contract #428 on January 12 |
 | [`payment.eml`](data/payment.eml) | RFC 822 email | Acme Corporation paid Payment #932 for Contract #428 on January 20 |
 
-The email headers also yield a separate `Email Sent` event. This is why the verified result has
-four events even though there are three files.
+Version 0.1.0 labels a header-derived proposal `Email Sent`, which gives four events for
+three files. Headers alone cannot prove sending, receipt or reading. Check the payment
+against the body text. Verify the identities on a graph path before relying on it, since
+the 0.1 rules can combine names across documents.
 
 ## API walkthrough
 
